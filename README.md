@@ -9,6 +9,8 @@ Plug the controller in over USB or Bluetooth and it shows up in games as a singl
 
 ![NOVA Control: Xbox 360 output, lighting and controller settings](docs/promo.gif)
 
+▶ [Watch the 35-second video on YouTube](https://youtu.be/bCLAExCrnuc)
+
 ## Features
 
 - **Automatic Xbox 360 output.** The Nova II (PS4 mode) becomes a virtual Xbox 360 controller as soon as it connects over USB or Bluetooth, and the app starts with Windows.
@@ -75,6 +77,8 @@ Kolu USB ya da Bluetooth ile bağla; oyunlar onu tek bir Xbox 360 kolu olarak g�
 > Bağımsız, resmî olmayan bir projedir. Fantech ile bir ilişkisi yoktur.
 
 ![Işık sayfası](docs/lighting-en.png)
+
+▶ [Tanıtım videosunu YouTube'da izle](https://youtu.be/bCLAExCrnuc)
 
 ### Özellikler
 
