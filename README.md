@@ -7,7 +7,7 @@ Plug the controller in over USB or Bluetooth and it shows up in games as a singl
 
 > Independent, unofficial project. Not affiliated with, endorsed by or supported by Fantech.
 
-![Lighting page](docs/lighting-en.png)
+![NOVA Control: Xbox 360 output, lighting and controller settings](docs/promo.gif)
 
 ## Features
 
@@ -73,6 +73,8 @@ NOVA Control itself is released under the [MIT License](LICENSE).
 Kolu USB ya da Bluetooth ile bağla; oyunlar onu tek bir Xbox 360 kolu olarak görür.
 
 > Bağımsız, resmî olmayan bir projedir. Fantech ile bir ilişkisi yoktur.
+
+![Işık sayfası](docs/lighting-en.png)
 
 ### Özellikler
 
