@@ -1,0 +1,10 @@
+# Build output: published as GitHub Release assets, not kept in the repository
+/NovaControl.exe
+/Yayin/
+
+# Driver installers bundled into the setup (download them from the links in Kaynak/Setup/surucu/README.md)
+/Kaynak/Setup/surucu/*.exe
+
+# Local test builds
+*.pdb
+/Kaynak/**/*.exe

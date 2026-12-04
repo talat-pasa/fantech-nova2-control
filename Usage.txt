@@ -1,0 +1,30 @@
+NOVA Control 2.5
+Light, rumble and Xbox 360 controller for the Fantech Nova II WGP16 · Windows 10/11, 64-bit
+An independent project, not affiliated with Fantech.
+
+Installation
+Run NovaControl-Setup. If needed it also installs two drivers:
+ViGEmBus (virtual Xbox 360 controller) and HidHide (hides the real controller from games).
+If HidHide was just installed, restart the computer once.
+With the portable zip you have to install these two drivers yourself:
+  https://github.com/nefarius/ViGEmBus/releases
+  https://github.com/nefarius/HidHide/releases
+
+First start
+Plug the controller in over USB or pair it in Windows Bluetooth settings. NOVA Control
+finds it by itself and turns it into an Xbox 360 controller. The first time, Windows asks
+once for administrator permission: this is to hide the real controller from games.
+It does not ask again. The app starts with Windows in the notification area.
+When you quit, the real controller is visible to games again.
+
+Pages
+Lighting: light bar colour and brightness.
+Xbox 360: output status, live input, rumble on/off and strength.
+Controller: profiles, stick dead zones, response curve, trigger start,
+button remapping, notifications and language (Türkçe / English).
+
+Known limits
+The two back buttons send no data to the computer; program them on the controller
+itself. The controller does not report a real battery level.
+
+Settings and activity log: %LOCALAPPDATA%\NovaII_Isik_V2
