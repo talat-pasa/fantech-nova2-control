@@ -6,10 +6,6 @@ Installation
 Run NovaControl-Setup. If needed it also installs two drivers:
 ViGEmBus (virtual Xbox 360 controller) and HidHide (hides the real controller from games).
 If HidHide was just installed, restart the computer once.
-With the portable zip you have to install ViGEmBus yourself:
-  https://github.com/nefarius/ViGEmBus/releases
-The portable version does not hide the real controller from games (for security,
-hiding only works for the copy installed in Program Files); games may see it twice.
 
 First start
 Plug the controller in over USB or pair it in Windows Bluetooth settings. NOVA Control

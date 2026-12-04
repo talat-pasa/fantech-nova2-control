@@ -1,5 +1,5 @@
 ﻿$ErrorActionPreference = 'Stop'
-# Builds NovaControl.exe, then the setup and the portable zip into ..\Yayin
+# Builds NovaControl.exe, then the setup into ..\Yayin (no portable zip: hiding only works from Program Files)
 $sourceRoot = $PSScriptRoot
 $projectRoot = Split-Path -Parent $sourceRoot
 & (Join-Path $sourceRoot 'Derle.ps1')
@@ -16,16 +16,4 @@ New-Item -ItemType Directory -Force $output | Out-Null
 & $iscc /Q (Join-Path $sourceRoot 'Setup\NovaControl.iss')
 if ($LASTEXITCODE -ne 0) { throw 'Setup derlenemedi.' }
 
-$version = (Get-Item (Join-Path $projectRoot 'NovaControl.exe')).VersionInfo
-$short = "$($version.FileMajorPart).$($version.FileMinorPart)" + $(if ($version.FileBuildPart -gt 0) { ".$($version.FileBuildPart)" } else { '' })
-$stage = Join-Path $env:TEMP "NovaControl-Portable-$short"
-if (Test-Path $stage) { Remove-Item -Recurse -Force $stage }
-New-Item -ItemType Directory -Force (Join-Path $stage 'Lisanslar') | Out-Null
-Copy-Item (Join-Path $projectRoot 'NovaControl.exe'), (Join-Path $projectRoot 'Kullanim.txt'), (Join-Path $projectRoot 'Usage.txt') $stage
-Copy-Item (Join-Path $sourceRoot 'vendor\*-LICENSE.txt') (Join-Path $stage 'Lisanslar')
-Copy-Item (Join-Path $projectRoot 'LICENSE') (Join-Path $stage 'Lisanslar\NovaControl-LICENSE.txt')
-$zip = Join-Path $output "NovaControl-Portable-$short.zip"
-if (Test-Path $zip) { Remove-Item -Force $zip }
-Compress-Archive -Path (Join-Path $stage '*') -DestinationPath $zip
-Remove-Item -Recurse -Force $stage
 Get-ChildItem $output | ForEach-Object { '{0}  {1:N1} MB' -f $_.Name, ($_.Length / 1MB) }

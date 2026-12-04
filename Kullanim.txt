@@ -6,10 +6,6 @@ Kurulum
 NovaControl-Setup dosyasını çalıştır. Kurulum gerekirse iki sürücüyü de kurar:
 ViGEmBus (sanal Xbox 360 kolu) ve HidHide (gerçek kolu oyunlardan gizleme).
 HidHide yeni kurulduysa bilgisayarı bir kez yeniden başlat.
-Taşınabilir zip kullanıyorsan ViGEmBus'ı kendin kurmalısın:
-  https://github.com/nefarius/ViGEmBus/releases
-Taşınabilir sürüm gerçek kolu oyunlardan gizlemez (güvenlik nedeniyle gizleme
-yalnızca Program Files'a kurulan sürümde çalışır); oyunlar kolu iki kez görebilir.
 
 İlk açılış
 Kolu USB ile tak ya da Windows Bluetooth ayarlarında eşleştir. NOVA Control kolu
