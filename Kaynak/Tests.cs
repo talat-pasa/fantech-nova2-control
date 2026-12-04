@@ -58,6 +58,14 @@ namespace NovaLight {
             for(int i=0;i<3;i++)state.Failure(state.Revision,now.AddSeconds(i*6));
             Check(!state.Ready(true,now.AddDays(1)),"Retry bound");
             state.Arrival(now);Check(state.Ready(true,now.AddSeconds(2)),"Reconnect resets retry bound");
+            // The elevated task may only point at an exe that normal programs cannot replace.
+            string pf=Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), pf86=Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86);
+            Check(Gizleme.ProtectedLocation(pf+@"\NOVA Control\NovaControl.exe"),"Program Files install is protected");
+            Check(Gizleme.ProtectedLocation(pf86+@"\NOVA Control\NovaControl.exe"),"Program Files (x86) install is protected");
+            Check(!Gizleme.ProtectedLocation(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory)+@"\NovaControl.exe"),"Desktop copy is not protected");
+            Check(!Gizleme.ProtectedLocation(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData)+@"\NovaControl.exe"),"Local app data is not protected");
+            Check(!Gizleme.ProtectedLocation(pf+@"Evil\NovaControl.exe"),"Sibling folder with Program Files prefix is not protected");
+            Check(!Gizleme.ProtectedLocation(pf+@"\..\Users\NovaControl.exe"),"Path traversal out of Program Files is not protected");
             Console.WriteLine("PASS: "+checks+" assertions. No HID writes or input reads in tests.");
         }
     }

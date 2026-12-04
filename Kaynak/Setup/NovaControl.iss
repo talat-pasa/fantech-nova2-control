@@ -10,7 +10,7 @@
 #define VerRev
 #define VerBuild
 #expr ParseVersion(AddBackslash(SourcePath) + "..\..\" + AppExe, VerMajor, VerMinor, VerRev, VerBuild)
-#define AppShortVersion Str(VerMajor) + "." + Str(VerMinor)
+#define AppShortVersion Str(VerMajor) + "." + Str(VerMinor) + (VerRev > 0 ? "." + Str(VerRev) : "")
 #define ViGEmFile "ViGEmBus_1.22.0_x64_x86_arm64.exe"
 #define HidHideFile "HidHide_1.5.230_x64.exe"
 

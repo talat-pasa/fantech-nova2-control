@@ -31,7 +31,7 @@ The first time, the app asks once for administrator permission to hide the physi
 
 The setup is not code-signed, so Windows SmartScreen may warn about an unknown publisher: choose **More info → Run anyway**.
 
-A portable zip is also available. With it you install ViGEmBus and HidHide yourself.
+A portable zip is also available. With it you install ViGEmBus yourself, and the physical controller is **not** hidden from games: the hiding step runs with administrator rights through a scheduled task, so for security it only works for the copy installed in Program Files (a copy in a user-writable folder could be swapped by another program to skip UAC).
 
 **Requirements:** Windows 10 or 11, 64-bit.
 
@@ -94,7 +94,7 @@ Kolu USB ya da Bluetooth ile bağla; oyunlar onu tek bir Xbox 360 kolu olarak g�
 
 Setup dijital olarak imzalı değil. Windows "bilinmeyen yayımcı" uyarısı gösterirse **Ek bilgi → Yine de çalıştır** de.
 
-Taşınabilir zip de var; onu kullanırsan ViGEmBus ve HidHide'ı kendin kurmalısın.
+Taşınabilir zip de var; onu kullanırsan ViGEmBus'ı kendin kurmalısın ve gerçek kol oyunlardan **gizlenmez**. Gizleme adımı zamanlanmış görev üzerinden yönetici yetkisiyle çalıştığı için güvenlik nedeniyle yalnızca Program Files'a kurulan sürümde açıktır (herkesin yazabildiği bir klasördeki exe'yi başka bir program değiştirip UAC'yi atlatabilirdi).
 
 **Gereksinim:** Windows 10 veya 11, 64 bit.
 

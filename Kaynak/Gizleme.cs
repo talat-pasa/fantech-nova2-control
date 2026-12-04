@@ -35,6 +35,21 @@ namespace NovaLight
         static bool declined;
         internal static bool HiddenThisSession { get { return hidden.Count > 0; } }
 
+        // The scheduled task runs this exe elevated without asking, and it only checks the path, not the file.
+        // So it may only point into Program Files, which normal programs cannot write to. Anywhere else
+        // (portable copy on the Desktop, Downloads…) another program could swap the exe and skip UAC.
+        internal static bool ProtectedLocation(string exe)
+        {
+            string full;
+            try { full = Path.GetFullPath(exe); } catch (Exception) { return false; }
+            foreach (var folder in new[] { Environment.SpecialFolder.ProgramFiles, Environment.SpecialFolder.ProgramFilesX86 })
+            {
+                string root = Environment.GetFolderPath(folder);
+                if (root.Length > 0 && full.StartsWith(root.TrimEnd('\\') + "\\", StringComparison.OrdinalIgnoreCase)) return true;
+            }
+            return false;
+        }
+
         internal static string Instance(string path)
         {
             Match match = Gamepad.Match(path ?? "");
@@ -54,6 +69,8 @@ namespace NovaLight
         {
             string[] list = Eligible(paths);
             if (list.Length == 0) return L.T("Nova II kolu tanınmadı.","Nova II controller not recognized.");
+            if (!ProtectedLocation(Application.ExecutablePath))
+                return L.T("taşınabilir sürüm kolu gizleyemez; tek kol için kurulum sürümünü kullan.", "the portable version cannot hide the controller; use the setup version for a single controller.");
             if (list.All(p => hidden.Contains(Instance(p)))) return null;
             if (declined && !manual) return L.T("Yönetici izni verilmedi.","Administrator permission was not given.");
             string error = await Request("gizle", list, true);
@@ -208,6 +225,9 @@ namespace NovaLight
 
         static void InstallTask()
         {
+            // Checked again on the elevated side, in case the request did not come from the app's own check.
+            if (!ProtectedLocation(Application.ExecutablePath))
+                throw new InvalidOperationException(L.T("Görev yalnızca Program Files altındaki kuruluma kurulur.", "The task is only installed for a copy in Program Files."));
             string sid = WindowsIdentity.GetCurrent().User.Value;
             string xml =
                 "<?xml version=\"1.0\" encoding=\"UTF-16\"?>\r\n" +

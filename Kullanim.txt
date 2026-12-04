@@ -1,4 +1,4 @@
-﻿NOVA Control 2.5
+﻿NOVA Control 2.5.1
 Fantech Nova II WGP16 için ışık, titreşim ve Xbox 360 kolu · Windows 10/11, 64 bit
 Bağımsız bir projedir; Fantech ile ilişkisi yoktur.
 
@@ -6,9 +6,10 @@ Kurulum
 NovaControl-Setup dosyasını çalıştır. Kurulum gerekirse iki sürücüyü de kurar:
 ViGEmBus (sanal Xbox 360 kolu) ve HidHide (gerçek kolu oyunlardan gizleme).
 HidHide yeni kurulduysa bilgisayarı bir kez yeniden başlat.
-Taşınabilir zip kullanıyorsan bu iki sürücüyü kendin kurmalısın:
+Taşınabilir zip kullanıyorsan ViGEmBus'ı kendin kurmalısın:
   https://github.com/nefarius/ViGEmBus/releases
-  https://github.com/nefarius/HidHide/releases
+Taşınabilir sürüm gerçek kolu oyunlardan gizlemez (güvenlik nedeniyle gizleme
+yalnızca Program Files'a kurulan sürümde çalışır); oyunlar kolu iki kez görebilir.
 
 İlk açılış
 Kolu USB ile tak ya da Windows Bluetooth ayarlarında eşleştir. NOVA Control kolu

@@ -17,7 +17,7 @@ New-Item -ItemType Directory -Force $output | Out-Null
 if ($LASTEXITCODE -ne 0) { throw 'Setup derlenemedi.' }
 
 $version = (Get-Item (Join-Path $projectRoot 'NovaControl.exe')).VersionInfo
-$short = "$($version.FileMajorPart).$($version.FileMinorPart)"
+$short = "$($version.FileMajorPart).$($version.FileMinorPart)" + $(if ($version.FileBuildPart -gt 0) { ".$($version.FileBuildPart)" } else { '' })
 $stage = Join-Path $env:TEMP "NovaControl-Portable-$short"
 if (Test-Path $stage) { Remove-Item -Recurse -Force $stage }
 New-Item -ItemType Directory -Force (Join-Path $stage 'Lisanslar') | Out-Null
