@@ -97,7 +97,7 @@ namespace NovaLight
             string error = await Gizleme.Hide(paths, manual);
             if (error == null) return null;
             Storage.Log("Fiziksel kol gizlenemedi: " + error);
-            return L.T("Xbox 360 çıkışı etkin. Oyun kolu iki kez görebilir: ", "Xbox 360 output active. Games may see the controller twice: ") + error;
+            return L.T("Xbox 360 çıkışı etkin. Oyunlar kolu iki kez görebilir: ","Xbox 360 output active. Games may see the controller twice: ") + error;
         }
 
         void SaveRumble(bool enabled, int level)

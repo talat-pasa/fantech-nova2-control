@@ -1,4 +1,4 @@
-NOVA Control 2.5.1
+NOVA Control 2.5.2
 Light, rumble and Xbox 360 controller for the Fantech Nova II WGP16 · Windows 10/11, 64-bit
 An independent project, not affiliated with Fantech.
 

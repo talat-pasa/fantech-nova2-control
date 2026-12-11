@@ -13,6 +13,8 @@
 #define AppShortVersion Str(VerMajor) + "." + Str(VerMinor) + (VerRev > 0 ? "." + Str(VerRev) : "")
 #define ViGEmFile "ViGEmBus_1.22.0_x64_x86_arm64.exe"
 #define HidHideFile "HidHide_1.5.230_x64.exe"
+; MSI product code of the bundled HidHide 1.5.230, used to repair it in place.
+#define HidHideProduct "{01E0AB21-D1CC-42B4-9DFF-84FFE4F26DAF}"
 
 [Setup]
 AppId={{6F3C2A8E-4B1D-4E7A-9C55-2D8B7E1F0A93}
@@ -50,6 +52,8 @@ turkish.InstallViGEm=Sanal Xbox kolu sürücüsü (ViGEmBus) kuruluyor...
 english.InstallViGEm=Installing the virtual Xbox controller driver (ViGEmBus)...
 turkish.InstallHidHide=Kol gizleme sürücüsü (HidHide) kuruluyor...
 english.InstallHidHide=Installing the controller hiding driver (HidHide)...
+turkish.RepairHidHide=Kol gizleme sürücüsü (HidHide) onarılıyor...
+english.RepairHidHide=Repairing the controller hiding driver (HidHide)...
 turkish.DriverFailed=%1 kurulamadı (kod %2). NOVA Control yine de kuruldu; bu sürücüyü daha sonra elle kurabilirsin.
 english.DriverFailed=%1 could not be installed (code %2). NOVA Control is installed anyway; you can install this driver manually later.
 turkish.DeleteSettings=Ayarlar ve profiller de silinsin mi?%n%nHayır dersen yeniden kurduğunda kaldığın yerden devam eder.
@@ -87,17 +91,43 @@ Filename: "{app}\{#AppExe}"; Parameters: "--kaldir"; Flags: runhidden waituntilt
 [Code]
 var
   RestartNeeded: Boolean;
-  ViGEmMissing, HidHideMissing: Boolean;
+  ViGEmMissing, HidHideMissing, HidHideBroken: Boolean;
 
 function ServiceExists(const Name: String): Boolean;
 begin
   Result := RegKeyExists(HKLM64, 'SYSTEM\CurrentControlSet\Services\' + Name);
 end;
 
+// True when a file with this name is somewhere under Dir (the app looks for HidHideCLI.exe the same way).
+function FileUnder(const Dir, Name: String): Boolean;
+var
+  Rec: TFindRec;
+begin
+  Result := FileExists(AddBackslash(Dir) + Name);
+  if Result then Exit;
+  if FindFirst(AddBackslash(Dir) + '*', Rec) then
+  try
+    repeat
+      if ((Rec.Attributes and FILE_ATTRIBUTE_DIRECTORY) <> 0) and (Rec.Name <> '.') and (Rec.Name <> '..') then
+        if FileUnder(AddBackslash(Dir) + Rec.Name, Name) then
+        begin
+          Result := True;
+          Exit;
+        end;
+    until not FindNext(Rec);
+  finally
+    FindClose(Rec);
+  end;
+end;
+
 function InitializeSetup(): Boolean;
 begin
   ViGEmMissing := not ServiceExists('ViGEmBus');
   HidHideMissing := not ServiceExists('HidHide');
+  // The driver can outlive its program files (an uninstall waiting for a restart), and the app
+  // needs HidHideCLI.exe to hide the pad, so a service without the CLI counts as broken.
+  HidHideBroken := (not HidHideMissing) and
+    not FileUnder(ExpandConstant('{commonpf64}\Nefarius Software Solutions\HidHide'), 'HidHideCLI.exe');
   Result := True;
 end;
 
@@ -108,7 +138,7 @@ end;
 
 function NeedHidHide(): Boolean;
 begin
-  Result := HidHideMissing;
+  Result := HidHideMissing or HidHideBroken;
 end;
 
 procedure StopApp();
@@ -139,6 +169,26 @@ begin
     SuppressibleMsgBox(FmtMessage(CustomMessage('DriverFailed'), [DisplayName, IntToStr(Code)]), mbError, MB_OK, IDOK);
 end;
 
+// HidHide is registered but its program files are gone. If it is the bundled version, Windows Installer
+// restores the files from its own cached copy (msiexec /fa); otherwise run the bundled installer.
+procedure RepairHidHide();
+var
+  Code: Integer;
+begin
+  if RegKeyExists(HKLM64, 'SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{#HidHideProduct}') then
+  begin
+    WizardForm.StatusLabel.Caption := CustomMessage('RepairHidHide');
+    if not Exec(ExpandConstant('{sys}\msiexec.exe'), '/fa {#HidHideProduct} /qn /norestart', '', SW_HIDE, ewWaitUntilTerminated, Code) then
+      Code := -1;
+    if (Code = 3010) or (Code = 1641) then
+      RestartNeeded := True
+    else if Code <> 0 then
+      SuppressibleMsgBox(FmtMessage(CustomMessage('DriverFailed'), ['HidHide', IntToStr(Code)]), mbError, MB_OK, IDOK);
+  end
+  else
+    InstallDriver('{#HidHideFile}', CustomMessage('InstallHidHide'), 'HidHide');
+end;
+
 procedure CurStepChanged(CurStep: TSetupStep);
 begin
   if CurStep = ssPostInstall then
@@ -149,7 +199,9 @@ begin
       InstallDriver('{#HidHideFile}', CustomMessage('InstallHidHide'), 'HidHide');
       // A fresh HidHide filter only reaches already-connected devices after a restart.
       if ServiceExists('HidHide') then RestartNeeded := True;
-    end;
+    end
+    else if HidHideBroken then
+      RepairHidHide();
   end;
 end;
 

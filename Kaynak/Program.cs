@@ -185,7 +185,7 @@ namespace NovaLight {
                     try { if(!Storage.StartupMatches()){Storage.SetStartup(true);Storage.Log("Windows başlangıcı yeni uygulama konumuna güncellendi.");} }
                     catch(Exception ex) { settings.Automatic=false;changing=true;automatic.Checked=false;changing=false;SetStatus(L.T("Windows ile başlatma güncellenemedi: ","Could not update Windows startup: ")+ex.Message,true); }
                 }
-                Storage.Log("NOVA Control 2.5.1 açıldı. Otomatik ışık="+settings.Automatic+", otomatik Xbox 360="+settings.AutoXbox+".");
+                Storage.Log("NOVA Control 2.5.2 açıldı. Otomatik ışık="+settings.Automatic+", otomatik Xbox 360="+settings.AutoXbox+".");
                 await Scan(true);timer.Start();
                 xboxPage.Auto=settings.AutoXbox;
                 if(settings.AutoXbox) showXboxPage(true); // Xbox status is the home screen when it runs by itself

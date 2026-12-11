@@ -1,4 +1,4 @@
-﻿NOVA Control 2.5.1
+﻿NOVA Control 2.5.2
 Fantech Nova II WGP16 için ışık, titreşim ve Xbox 360 kolu · Windows 10/11, 64 bit
 Bağımsız bir projedir; Fantech ile ilişkisi yoktur.
 

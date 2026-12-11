@@ -139,7 +139,7 @@ namespace NovaLight {
             bool active=xboxPage!=null && xboxPage.Active;
             xboxState.Text=active?L.T("Xbox 360 etkin","Xbox 360 active"):settings.AutoXbox?L.T("Xbox 360 otomatik","Xbox 360 automatic"):L.T("Xbox 360 kapalı","Xbox 360 off");
             xboxDot.Tone=active?Theme.Green:settings.AutoXbox?Theme.Accent:Theme.Faint;
-            automationState.Text=(automatic.Checked?L.T("Otomatik ışık açık","Auto light on"):L.T("Işık elle kontrol","Manual light"))+"\nv2.5.1";
+            automationState.Text=(automatic.Checked?L.T("Otomatik ışık açık","Auto light on"):L.T("Işık elle kontrol","Manual light"))+"\nv2.5.2";
         }
     }
 }

@@ -256,7 +256,20 @@ namespace NovaLight
                 string cli = Directory.GetFiles(root, "HidHideCLI.exe", SearchOption.AllDirectories).FirstOrDefault();
                 if (cli != null) return cli;
             }
-            throw new InvalidOperationException(L.T("HidHide kurulu değil. Oyun kolu iki kez görebilir.","HidHide is not installed. Games may see the controller twice."));
+            // The driver can stay registered after its program files are gone (e.g. an uninstall that waits
+            // for a restart), so say "broken" then: reinstalling with the setup repairs it.
+            if (HidHideServiceExists())
+                throw new InvalidOperationException(L.T("HidHide eksik ya da bozuk; NOVA Control kurulumunu yeniden çalıştır, onarır.","HidHide is incomplete or damaged; run the NOVA Control setup again to repair it."));
+            throw new InvalidOperationException(L.T("HidHide kurulu değil; NOVA Control kurulumunu yeniden çalıştır.","HidHide is not installed; run the NOVA Control setup again."));
+        }
+
+        static bool HidHideServiceExists()
+        {
+            try {
+                using (var root = Microsoft.Win32.RegistryKey.OpenBaseKey(Microsoft.Win32.RegistryHive.LocalMachine, Microsoft.Win32.RegistryView.Registry64))
+                using (var key = root.OpenSubKey(@"SYSTEM\CurrentControlSet\Services\HidHide"))
+                    return key != null;
+            } catch (Exception) { return false; }
         }
 
         static string RunCli(string cli, string arguments)
